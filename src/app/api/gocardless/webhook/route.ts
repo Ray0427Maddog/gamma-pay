@@ -8,6 +8,7 @@ import {
   notifyPortalNeoU,
   unpackTerms,
 } from "@/lib/heatcover";
+import { handleNeoUNewDD } from "@/lib/neo-u-newdd";
 
 export async function POST(req: Request) {
   try {
@@ -150,6 +151,12 @@ for (const event of events) {
   const brData = await brRes.json();
   const billingRequest = brData.billing_requests;
   const metadata = billingRequest?.metadata || {};
+
+  // Neo U on a NEW Direct Debit (customer had no mandate to add on to).
+  if (metadata.neo_u_add_id) {
+    await handleNeoUNewDD(billingRequest, accessToken);
+    continue;
+  }
 
   // Ignore billing requests not created by HeatCover+ sign-up.
   if (!metadata.heatcover_signup_id) {

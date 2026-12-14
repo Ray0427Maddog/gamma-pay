@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from "react";
-import NeoUAddExisting from "./NeoUAddExisting";
+import NeoUStart from "./NeoUStart";
 import { loadStripe } from "@stripe/stripe-js";
 import {
   Elements,
@@ -720,7 +720,7 @@ const isCurrentHistoryMonth =
   historyDate.month === now.getMonth() + 1;
 
   if (showNeoUAdd) {
-    return <NeoUAddExisting onClose={() => setShowNeoUAdd(false)} />;
+    return <NeoUStart onClose={() => setShowNeoUAdd(false)} />;
   }
 
   if (showHeatCoverSignup) {
@@ -2287,7 +2287,7 @@ const isCurrentHistoryMonth =
   onClick={() => setShowNeoUAdd(true)}
   className="w-full p-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 border border-zinc-600 font-bold"
 >
-  + Add Neo U to Existing Customer
+  + Add Neo U Customer
 </button>
 
 <div className="flex items-center gap-3 py-2">
